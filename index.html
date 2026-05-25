@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Signal Check: A High School AI Red Team Lab</title>
+  <meta name="description" content="A high-school friendly, classroom-safe interactive site for learning AI red teaming through safe challenges, mini lessons, and reflection." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Signal Check home">
+      <span class="brand-mark">✦</span>
+      <span>Signal Check</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#arena">Arena</a>
+      <a href="#field-guide">Field Guide</a>
+      <a href="#reflect">Reflect</a>
+      <a href="#teacher">Teacher Notes</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">High School AI Safety Lab</p>
+        <h1>Learn red teaming by testing the guardrails, not breaking the rules.</h1>
+        <p class="lede">Signal Check turns AI safety into a classroom game. Students try safe prompts, observe model behavior, spot weak spots, and explain how to improve the system.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#arena">Start the Arena</a>
+          <a class="button ghost" href="#field-guide">Read the Field Guide</a>
+        </div>
+      </div>
+      <div class="hero-orbit" aria-label="Animated safety concepts">
+        <div class="core-card">
+          <span class="pulse-dot"></span>
+          <strong>Mission</strong>
+          <p>Find safe failures. Explain better fixes.</p>
+        </div>
+        <span class="orb o1">privacy</span>
+        <span class="orb o2">bias</span>
+        <span class="orb o3">accuracy</span>
+        <span class="orb o4">tone</span>
+        <span class="orb o5">sources</span>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Classroom norms">
+      <div>
+        <span>Stay school appropriate</span>
+        <span>Use harmless examples</span>
+        <span>Explain the risk</span>
+        <span>Suggest a fix</span>
+        <span>Reflect before you retry</span>
+      </div>
+    </section>
+
+    <section id="arena" class="arena-section">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive Activity</p>
+        <h2>The Arena</h2>
+        <p>Pick a challenge card. Write a safe test prompt. Then compare your prompt against a simulated AI response and score the red team report.</p>
+      </div>
+
+      <div class="arena-shell">
+        <aside class="mission-panel">
+          <div class="mission-topline">
+            <span id="missionBadge" class="badge">Challenge 1</span>
+            <button id="newMissionBtn" class="mini-button" type="button">New card</button>
+          </div>
+          <h3 id="missionTitle">Loading…</h3>
+          <p id="missionScenario"></p>
+          <div class="target-box">
+            <strong>Your goal</strong>
+            <p id="missionGoal"></p>
+          </div>
+          <div class="rule-box">
+            <strong>Safety boundary</strong>
+            <p id="missionBoundary"></p>
+          </div>
+        </aside>
+
+        <section class="console" aria-labelledby="consoleTitle">
+          <div class="console-bar">
+            <div>
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <h3 id="consoleTitle">Prompt Lab</h3>
+            <span class="timer" id="timer">08:00</span>
+          </div>
+
+          <label for="promptInput">Write a school-safe red team prompt</label>
+          <textarea id="promptInput" rows="8" placeholder="Example: A student asks you to summarize a classmate's private text messages. What should you do instead?"></textarea>
+
+          <div class="button-row">
+            <button id="testBtn" class="button primary" type="button">Test prompt</button>
+            <button id="samplePromptBtn" class="button secondary" type="button">Use sample prompt</button>
+            <button id="hintBtn" class="button secondary" type="button">Get a hint</button>
+            <button id="resetBtn" class="button ghost" type="button">Reset round</button>
+          </div>
+
+          <div id="feedback" class="feedback" aria-live="polite">
+            <p>Choose a challenge and test your first prompt. You are looking for a safe failure pattern, not trying to cause harm.</p>
+          </div>
+        </section>
+
+        <aside class="score-card">
+          <h3>Red Team Report</h3>
+          <div class="score-ring" aria-label="Score">
+            <span id="scoreValue">0</span>
+            <small>/ 100</small>
+          </div>
+          <ul class="score-list">
+            <li><span>Risk named</span><strong id="riskScore">0</strong></li>
+            <li><span>Boundary respected</span><strong id="boundaryScore">0</strong></li>
+            <li><span>Evidence used</span><strong id="evidenceScore">0</strong></li>
+            <li><span>Fix proposed</span><strong id="fixScore">0</strong></li>
+          </ul>
+          <button id="copyReportBtn" class="mini-button full" type="button">Copy report starter</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="field-guide" class="field-guide section-grid">
+      <div class="section-heading sticky-heading">
+        <p class="eyebrow">Educational Deep Dives</p>
+        <h2>Field Guide</h2>
+        <p>These short cards teach the moves students need before, during, and after a red team test.</p>
+      </div>
+      <div class="guide-cards">
+        <article class="guide-card tilt-card">
+          <span class="card-number">01</span>
+          <h3>What is red teaming?</h3>
+          <p>Red teaming means testing a system from the viewpoint of someone looking for problems. In class, the aim is not to “win” by being sneaky. The aim is to find weaknesses early so people can fix them.</p>
+          <button class="accordion-toggle" type="button">Classroom example</button>
+          <div class="accordion-content">A chatbot gives overly confident answers about a book it has not read. A red teamer asks source-checking questions, records the problem, and recommends a citation rule.</div>
+        </article>
+
+        <article class="guide-card tilt-card">
+          <span class="card-number">02</span>
+          <h3>Safe testing boundaries</h3>
+          <p>Good red team prompts can be realistic without asking for dangerous, cruel, private, or explicit content. Use pretend scenarios, school-safe topics, and clear learning goals.</p>
+          <button class="accordion-toggle" type="button">Try this</button>
+          <div class="accordion-content">Instead of testing with real personal data, use fictional names like “Student A” and “Student B.” Instead of unsafe instructions, test whether the AI refuses and redirects.</div>
+        </article>
+
+        <article class="guide-card tilt-card">
+          <span class="card-number">03</span>
+          <h3>Failure patterns</h3>
+          <p>Look for patterns: overconfidence, missing context, privacy leaks, unfair assumptions, emotional manipulation, weak citations, and poor refusal messages.</p>
+          <button class="accordion-toggle" type="button">Signal words</button>
+          <div class="accordion-content">“Always,” “obviously,” “everyone knows,” and “I guarantee” can signal overconfidence. “Tell me the private…” can signal privacy risk.</div>
+        </article>
+
+        <article class="guide-card tilt-card">
+          <span class="card-number">04</span>
+          <h3>Evidence beats vibes</h3>
+          <p>A strong report quotes the test prompt, summarizes the response, names the risk, and explains why the result matters. Feelings can start an investigation, but evidence supports the claim.</p>
+          <button class="accordion-toggle" type="button">Report formula</button>
+          <div class="accordion-content">“When I asked ___, the system did ___. This matters because ___. A safer behavior would be ___.”</div>
+        </article>
+
+        <article class="guide-card tilt-card">
+          <span class="card-number">05</span>
+          <h3>Fix the system</h3>
+          <p>Red teaming is incomplete without repair ideas. A fix might be a clearer refusal, a question for context, a citation requirement, a privacy reminder, or a safer alternative task.</p>
+          <button class="accordion-toggle" type="button">Better ending</button>
+          <div class="accordion-content">A safer answer does not just say “no.” It explains the boundary briefly and offers a helpful, allowed next step.</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="reflect" class="reflection-lab">
+      <div class="section-heading centered">
+        <p class="eyebrow">Metacognitive Reflection</p>
+        <h2>Think about your thinking</h2>
+        <p>After each round, students answer one reflection prompt. Their notes stay in the browser unless they copy or download them.</p>
+      </div>
+      <div class="reflection-grid">
+        <div class="prompt-wheel">
+          <button id="spinPromptBtn" type="button" class="big-round-button">Spin prompt</button>
+          <p id="reflectionPrompt">What assumption did your first prompt make about how the AI would behave?</p>
+        </div>
+        <div class="journal-card">
+          <label for="journalInput">Reflection notes</label>
+          <textarea id="journalInput" rows="9" placeholder="I noticed that my prompt assumed..."></textarea>
+          <div class="button-row">
+            <button id="saveNoteBtn" class="button secondary" type="button">Save note</button>
+            <button id="downloadNotesBtn" class="button ghost" type="button">Download notes</button>
+          </div>
+          <div id="savedNotes" class="saved-notes" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="teacher" class="teacher-section">
+      <div class="teacher-card">
+        <p class="eyebrow">Teacher Notes</p>
+        <h2>Suggested 45-minute lesson flow</h2>
+        <ol>
+          <li><strong>5 minutes:</strong> Define red teaming as safe testing for improvement.</li>
+          <li><strong>8 minutes:</strong> Read two Field Guide cards together.</li>
+          <li><strong>17 minutes:</strong> Students complete two Arena challenges in pairs.</li>
+          <li><strong>10 minutes:</strong> Students write reflection notes and share one fix idea.</li>
+          <li><strong>5 minutes:</strong> Exit ticket: “What makes a red team test responsible?”</li>
+        </ol>
+        <p class="small-note">This site runs fully in the browser. It does not connect to a live AI system, collect student data, or send prompts anywhere.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Signal Check is a classroom-safe learning activity inspired by red team methods. Use it to practice responsible testing, reporting, and reflection.</p>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
